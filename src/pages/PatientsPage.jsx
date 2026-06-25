@@ -68,6 +68,19 @@ export default function PatientsPage({ patients, onAdd, onUpdate, onDelete }) {
   };
 
   const doctor = (id) => DOCTORS.find((d) => d.id === id);
+  const totalPatients = patients.length;
+
+const admittedPatients = patients.filter(
+  (p) => p.status === "Admitted"
+).length;
+
+const dischargedPatients = patients.filter(
+  (p) => p.status === "Discharged"
+).length;
+
+const criticalPatients = patients.filter(
+  (p) => p.status === "Critical"
+).length;
 
   const PatientForm = (
     <div className="mb">
@@ -124,13 +137,41 @@ export default function PatientsPage({ patients, onAdd, onUpdate, onDelete }) {
     <div>
       <PageHeader
         title="Patients"
-        subtitle={`${patients.length} total · ${patients.filter((p) => p.status !== "Discharged").length} admitted`}
+        subtitle={`${totalPatients} total · ${admittedPatients} admitted`}
         actions={
           <button className="btn btn-p btn-sm" onClick={openAdd}>
             <Icon name="plus" size={14} /> Add Patient
           </button>
         }
       />
+      <div
+  style={{
+    display: "grid",
+    gridTemplateColumns: "repeat(4, 1fr)",
+    gap: "16px",
+    marginBottom: "20px",
+  }}
+>
+  <div className="card">
+    <h4>Total Patients</h4>
+    <h2>{totalPatients}</h2>
+  </div>
+
+  <div className="card">
+    <h4>Admitted</h4>
+    <h2>{admittedPatients}</h2>
+  </div>
+
+  <div className="card">
+    <h4>Discharged</h4>
+    <h2>{dischargedPatients}</h2>
+  </div>
+
+  <div className="card">
+    <h4>Critical</h4>
+    <h2>{criticalPatients}</h2>
+  </div>
+</div>
 
       <div className="tb">
         <SearchBar value={q} onChange={setQ} placeholder="Search patients…" />
@@ -155,6 +196,7 @@ export default function PatientsPage({ patients, onAdd, onUpdate, onDelete }) {
             ) : (
               filtered.map((p) => {
                 const doc = doctor(p.doctorId);
+                
                 return (
                   <tr key={p.id}>
                     <td>
